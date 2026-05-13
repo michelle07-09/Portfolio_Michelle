@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michelle Hamdani - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #fdfbf7;
+            --bg-secondary: #f5f1eb;
+            --bg-card: #ffffff;
+            --accent-primary: #2c5f6f;
+            --accent-secondary: #c17767;
+            --accent-gold: #d4af37;
+            --text-primary: #2d3748;
+            --text-secondary: #5a6a7a;
+            --text-muted: #8d99a8;
+            --border-color: #e5dfd6;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 1rem 6%;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.8rem;
+            color: var(--accent-primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 6%;
+            padding-top: 120px;
+            position: relative;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .hero-ornament {
+            position: absolute;
+            top: 20%;
+            right: 8%;
+            width: 360px;
+            height: 360px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            opacity: 0.3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-ornament::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            right: 50px;
+            bottom: 50px;
+            border: 1px solid var(--accent-gold);
+            border-radius: 50%;
+        }
+
+        /* Hero Photo */
+        .hero-photo-wrapper {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1s;
+        }
+
+        .hero-photo-frame {
+            width: 320px;
+            height: 380px;
+            position: relative;
+        }
+
+        .hero-photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: 12px;
+            bottom: 12px;
+            border: 2px solid var(--accent-gold);
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .hero-photo-frame::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: -12px;
+            bottom: -12px;
+            background: var(--accent-primary);
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        .hero-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            position: relative;
+            z-index: 1;
+            filter: grayscale(10%);
+        }
+
+        .hero-content {
+            max-width: 580px;
+            z-index: 1;
+        }
+
+        .hero-greeting {
+            color: var(--accent-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.2s;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 5.5vw, 5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: var(--accent-primary);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.4s;
+        }
+
+        .hero-title .highlight {
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-secondary));
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.6s;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.8s;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(44, 95, 111, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(193, 119, 103, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-primary);
+            border: 2px solid var(--accent-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 8rem 6%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            color: var(--accent-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 400;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+            margin-bottom: 5rem;
+        }
+
+        .about-content {
+            padding: 2rem 0;
+        }
+
+        .about-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-primary);
+            font-weight: 500;
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+        }
+
+        .about-photo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .about-photo-frame {
+            width: 240px;
+            height: 290px;
+            position: relative;
+            margin: 1rem auto;
+        }
+
+        .about-photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: 10px; bottom: 10px;
+            border: 2px solid var(--accent-gold);
+            opacity: 0.5;
+        }
+
+        .about-photo-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: -10px; bottom: -10px;
+            background: var(--accent-primary);
+            opacity: 0.07;
+        }
+
+        .about-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            position: relative;
+            z-index: 1;
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: var(--accent-gold);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover::before { transform: scaleY(1); }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            padding: 3rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card:hover::after { transform: scaleX(1); }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent-gold);
+        }
+
+        .skill-icon { font-size: 3rem; margin-bottom: 1.5rem; }
+
+        .skill-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.7rem;
+            color: var(--accent-primary);
+        }
+
+        .skill-description { color: var(--text-secondary); line-height: 1.8; }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag-item {
+            padding: 0.3rem 0.8rem;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        /* Projects Section */
+        #projects { background: var(--bg-secondary); }
+
+        .projects-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .project-number {
+            position: absolute;
+            top: 1.5rem; right: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--accent-gold);
+            opacity: 0.2;
+            font-weight: 600;
+        }
+
+        .project-content { padding: 2rem; }
+
+        .project-tag {
+            display: inline-block;
+            color: var(--accent-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            color: var(--accent-primary);
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 1rem;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover { color: var(--accent-secondary); }
+
+        /* Experience Section */
+        .experience-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .experience-timeline {
+            position: relative;
+            padding-left: 4rem;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 1px;
+            background: var(--border-color);
+        }
+
+        .experience-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding: 2rem 2.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -4rem;
+            top: 2.5rem;
+            width: 13px; height: 13px;
+            background: var(--bg-card);
+            border: 3px solid var(--accent-gold);
+            border-radius: 50%;
+        }
+
+        .experience-item:hover {
+            transform: translateX(15px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .experience-date {
+            color: var(--accent-secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .experience-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: var(--accent-primary);
+        }
+
+        .experience-company {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .experience-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .experience-bullets {
+            list-style: none;
+            color: var(--text-secondary);
+            margin-top: 0.8rem;
+        }
+
+        .experience-bullets li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .experience-bullets li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-primary);
+            font-weight: 500;
+        }
+
+        .contact-info > p {
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .contact-icon { font-size: 1.8rem; line-height: 1; }
+
+        .contact-details h4 {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--accent-primary);
+            font-size: 0.95rem;
+        }
+
+        .contact-details p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .social-link:hover {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+
+        .achievements-card {
+            background: var(--bg-card);
+            padding: 3rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .achievements-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--accent-primary);
+            font-weight: 500;
+        }
+
+        .achievements-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+            font-weight: 500;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .achievements-card ul {
+            list-style: none;
+            color: var(--text-secondary);
+        }
+
+        .achievements-card li {
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+            position: relative;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .achievements-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .skills-tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1.1rem;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        /* UI/UX Design Section */
+        #design {
+            background: var(--bg-primary);
+        }
+
+        .design-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 3rem;
+        }
+
+        .design-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .design-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(44, 95, 111, 0.13);
+        }
+
+        .design-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-secondary), var(--accent-gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+            z-index: 2;
+        }
+
+        .design-card:hover::before { transform: scaleX(1); }
+
+        .figma-embed-wrapper {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            background: #1e1e1e;
+            overflow: hidden;
+        }
+
+        .figma-embed-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .figma-overlay-label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(30,30,30,0.85);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.35rem 0.9rem;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+
+        .design-content {
+            padding: 2rem 2.2rem 2.2rem;
+        }
+
+        .design-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .design-tag {
+            color: var(--accent-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .design-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--accent-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .design-description {
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .design-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .design-tool-tag {
+            padding: 0.35rem 0.9rem;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        .design-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .design-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            transition: color 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .design-link:hover {
+            color: var(--accent-secondary);
+            border-bottom-color: var(--accent-secondary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 6%;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        footer p { color: var(--text-secondary); font-size: 0.95rem; }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .hero-photo-wrapper { display: none; }
+        }
+
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; gap: 3rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            section { padding: 5rem 5%; }
+            .experience-timeline { padding-left: 2rem; }
+            .experience-item::before { left: -2rem; }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">Michelle Hamdani</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#design">Design</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-greeting">Welcome to my portfolio</p>
+            <h1 class="hero-title">
+                I'm <span class="highlight">Michelle Hamdani</span>,<br>
+                Technology Student &amp; Creative Designer
+            </h1>
+            <p class="hero-description">
+                Motivated Informatics Systems &amp; Technology student at Institut Teknologi Bandung.
+                Passionate about product development, full-stack engineering, and bridging user needs with technical solutions.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+                <a href="https://github.com/michelle07-09" target="_blank" class="btn btn-secondary">GitHub ↗</a>
+            </div>
+        </div>
+
+        <!-- Hero Photo -->
+        <div class="hero-photo-wrapper">
+            <div class="hero-photo-frame">
+                <img src="IMG_1144.png" alt="Michelle Hamdani">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header reveal">
+            <p class="section-tag">Get to Know Me</p>
+            <h2 class="section-title">About Me</h2>
+        </div>
+        <div class="about-container">
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <h3>Driven by Curiosity &amp; Creativity</h3>
+                    <p>
+                        Enthusiastic technology student with a strong passion for learning and continuous growth.
+                        Currently pursuing a Bachelor's degree in System and Technology Informatics at Institut Teknologi Bandung
+                        with a GPA of 3.16/4.00.
+                    </p>
+                    <p>
+                        Experienced in leading cross-functional teams, organizing large-scale campus events, and delivering
+                        data-driven digital products. My work spans full-stack development, machine learning, enterprise
+                        architecture, IoT development, and business analysis.
+                    </p>
+                    <p>
+                        Eager to bridge user needs with technical solutions. My background as a graphic designer
+                        strengthens my user-centered thinking and visual communication — skills that complement my
+                        engineering capabilities beautifully.
+                    </p>
+                </div>
+                <div class="about-photo reveal">
+                    <div class="about-photo-frame">
+                        <img src="IMG_1144.png" alt="Michelle Hamdani">
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">3.16</div>
+                            <div class="stat-label">GPA at ITB</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">7+</div>
+                            <div class="stat-label">IoT Projects</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">25+</div>
+                            <div class="stat-label">GitHub Repos</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">2022</div>
+                            <div class="stat-label">Started at ITB</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-header reveal">
+            <p class="section-tag">What I Do</p>
+            <h2 class="section-title">Skills &amp; Expertise</h2>
+        </div>
+        <div class="skills-container">
+            <div class="skill-card reveal">
+                <div class="skill-icon">💻</div>
+                <h3 class="skill-name">Full-Stack Development</h3>
+                <p class="skill-description">Building web and mobile applications with modern frameworks and shared backends.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag-item">React</span>
+                    <span class="skill-tag-item">React Native</span>
+                    <span class="skill-tag-item">Expo</span>
+                    <span class="skill-tag-item">Vite</span>
+                    <span class="skill-tag-item">Node.js</span>
+                    <span class="skill-tag-item">Supabase</span>
+                    <span class="skill-tag-item">PostgreSQL</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">🤖</div>
+                <h3 class="skill-name">Machine Learning &amp; AI</h3>
+                <p class="skill-description">Developing ML algorithms from scratch and integrating AI APIs into production products.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag-item">Python</span>
+                    <span class="skill-tag-item">scikit-learn</span>
+                    <span class="skill-tag-item">TensorFlow/Keras</span>
+                    <span class="skill-tag-item">pandas</span>
+                    <span class="skill-tag-item">FastAPI</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">📊</div>
+                <h3 class="skill-name">Data &amp; Business Analysis</h3>
+                <p class="skill-description">Value mapping, process optimization, and strategic initiative development. Currently pursuing certifications.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag-item">SQL</span>
+                    <span class="skill-tag-item">Tableau</span>
+                    <span class="skill-tag-item">Power BI</span>
+                    <span class="skill-tag-item">Data Analytics</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">🏗️</div>
+                <h3 class="skill-name">Enterprise Architecture</h3>
+                <p class="skill-description">Designing TOGAF-based business architectures, technology portfolios, and digital transformation roadmaps.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag-item">TOGAF</span>
+                    <span class="skill-tag-item">Business Capability Modeling</span>
+                    <span class="skill-tag-item">Strategy</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">🎨</div>
+                <h3 class="skill-name">Design &amp; Product</h3>
+                <p class="skill-description">UI/UX design, branding, and product discovery — from wireframes to working prototypes.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag-item">Figma</span>
+                    <span class="skill-tag-item">UI/UX</span>
+                    <span class="skill-tag-item">Graphic Design</span>
+                    <span class="skill-tag-item">Prototyping</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">🔌</div>
+                <h3 class="skill-name">IoT Development</h3>
+                <p class="skill-description">Building innovative IoT solutions with ESP32 microcontrollers — weather stations, Bluetooth systems, and more.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag-item">ESP32</span>
+                    <span class="skill-tag-item">Bluetooth</span>
+                    <span class="skill-tag-item">Web Server</span>
+                    <span class="skill-tag-item">PWM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-header reveal">
+            <p class="section-tag">Featured Work</p>
+            <h2 class="section-title">Projects</h2>
+            <p class="section-description">A curated selection of projects showcasing my technical capabilities and creative problem-solving</p>
+        </div>
+        <div class="projects-container">
+            <div class="projects-grid">
+
+                <div class="project-card reveal">
+                    <div class="project-image">
+                        <span class="project-number">01</span>🅿️
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Project Manager · Mobile Developer</span>
+                        <h3 class="project-title">ParkITB – Campus Parking System</h3>
+                        <p class="project-description">
+                            Led product discovery and built a QR/QRIS-based parking payment platform for ITB campus. Designed mobile UI/UX in Figma, coordinated a 5-person team, and integrated Supabase backend with Midtrans payment gateway.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Expo</span>
+                            <span class="tech-tag">Supabase</span>
+                            <span class="tech-tag">Figma</span>
+                            <span class="tech-tag">Midtrans</span>
+                        </div>
+                        <a href="https://github.com/michelle07-09/ParkITB" target="_blank" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image">
+                        <span class="project-number">02</span>🛋️
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Full-Stack Developer</span>
+                        <h3 class="project-title">Lumière – Luxury Furniture E-Commerce</h3>
+                        <p class="project-description">
+                            Full-stack e-commerce platform with web (React 18 + Vite) and mobile (React Native + Expo) apps sharing a Supabase backend. Includes auth, product catalog, checkout flows, and deployed to Vercel.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React 18</span>
+                            <span class="tech-tag">Vite</span>
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Supabase</span>
+                            <span class="tech-tag">Vercel</span>
+                        </div>
+                        <a href="https://github.com/michelle07-09/Lumiere" target="_blank" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image">
+                        <span class="project-number">03</span>🛡️
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">AI Product Developer</span>
+                        <h3 class="project-title">Scam Chat Detector</h3>
+                        <p class="project-description">
+                            AI-powered Indonesian scam detection tool using FastAPI + React/Vite frontend. Integrated Anthropic Claude API with domain-specific cybersecurity prompts for accurate threat classification in Indonesian messaging apps.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">FastAPI</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Claude API</span>
+                            <span class="tech-tag">NLP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image">
+                        <span class="project-number">04</span>🎨
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Personal Project</span>
+                        <h3 class="project-title">Chromata – Color Palette Extractor</h3>
+                        <p class="project-description">
+                            K-means clustering-based color palette extractor. Upload any image and get a beautiful color palette. Deployed to Vercel.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">K-Means</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Vercel</span>
+                        </div>
+                        <a href="https://github.com/michelle07-09/Chromata" target="_blank" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image">
+                        <span class="project-number">05</span>🍽️
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Full-Stack Development</span>
+                        <h3 class="project-title">Catering Management System</h3>
+                        <p class="project-description">
+                            Full-stack catering management application with both web and mobile interfaces. Order management, delivery tracking, and customer relationship tools — built end to end.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Web</span>
+                            <span class="tech-tag">Mobile</span>
+                            <span class="tech-tag">Full-Stack</span>
+                        </div>
+                        <a href="https://github.com/michelle07-09/Catering_web" target="_blank" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image">
+                        <span class="project-number">06</span>🧠
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Machine Learning</span>
+                        <h3 class="project-title">ML Fraud Detection</h3>
+                        <p class="project-description">
+                            Implemented KNN, Decision Tree C4.5, and Logistic Regression from scratch for financial fraud classification. No ML libraries used for core algorithms — pure Python implementation.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">KNN</span>
+                            <span class="tech-tag">Decision Tree</span>
+                            <span class="tech-tag">Logistic Regression</span>
+                        </div>
+                        <a href="https://github.com/michelle07-09/kNN" target="_blank" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image">
+                        <span class="project-number">07</span>📓
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Personal Project</span>
+                        <h3 class="project-title">Feely – Feelings Journal App</h3>
+                        <p class="project-description">
+                            A private feelings journal app built with React + Vite, Supabase for persistence, and Zustand for state management. Clean, minimal, and personal.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Vite</span>
+                            <span class="tech-tag">Supabase</span>
+                            <span class="tech-tag">Zustand</span>
+                        </div>
+                        <a href="https://github.com/michelle07-09/Feely" target="_blank" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image">
+                        <span class="project-number">08</span>🏢
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Enterprise Architecture</span>
+                        <h3 class="project-title">TokMan Coffee Shop Architecture</h3>
+                        <p class="project-description">
+                            Comprehensive TOGAF-based business architecture for a coffee shop enterprise. Delivered capability models, technology portfolio, application landscape, and a full digital transformation roadmap.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">TOGAF</span>
+                            <span class="tech-tag">Business Architecture</span>
+                            <span class="tech-tag">Strategy</span>
+                        </div>
+                        <a href="https://docs.google.com/presentation/d/1704WhT2ff3XYQQxjNlX0ebEXU0FhDjpVhnc5aFFfwAo/edit?slide=id.g3a60728e2bb_1_241#slide=id.g3a60728e2bb_1_241" target="_blank" class="project-link">View Presentation →</a>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image">
+                        <span class="project-number">09</span>📡
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">IoT Development</span>
+                        <h3 class="project-title">ESP32 IoT Projects Series</h3>
+                        <p class="project-description">
+                            7+ IoT projects documented on Medium: Weather Station with LED Control Web Server, Bluetooth communication systems, serial communication, PWM-based display controls, and more.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">ESP32</span>
+                            <span class="tech-tag">Bluetooth</span>
+                            <span class="tech-tag">IoT</span>
+                            <span class="tech-tag">C++</span>
+                        </div>
+                        <a href="https://medium.com/@18223037" target="_blank" class="project-link">View on Medium →</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- UI/UX Design Section -->
+    <section id="design">
+        <div class="section-header reveal">
+            <p class="section-tag">Design Work</p>
+            <h2 class="section-title">UI/UX Design</h2>
+            <p class="section-description">Mobile and web interfaces designed in Figma — from wireframes to high-fidelity prototypes</p>
+        </div>
+        <div class="design-grid">
+
+            <div class="design-card reveal">
+                <div class="figma-embed-wrapper">
+                    <div class="figma-overlay-label">Figma</div>
+                    <iframe
+                        src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/94IBs9zq4KrFjNi58qdlMW/ParkITB"
+                        allowfullscreen
+                        loading="lazy"
+                        title="ParkITB Figma Design">
+                    </iframe>
+                </div>
+                <div class="design-content">
+                    <div class="design-meta">
+                        <span class="design-tag">Mobile App · Product Design</span>
+                    </div>
+                    <h3 class="design-title">ParkITB</h3>
+                    <p class="design-description">
+                        Full mobile UI/UX design for a QR/QRIS-based campus parking payment system at ITB.
+                        Covers onboarding, parking flow, payment integration, and history screens — designed with a 5-person cross-functional team.
+                    </p>
+                    <div class="design-tools">
+                        <span class="design-tool-tag">Figma</span>
+                        <span class="design-tool-tag">Mobile UI</span>
+                        <span class="design-tool-tag">Prototyping</span>
+                        <span class="design-tool-tag">Design System</span>
+                    </div>
+                    <div class="design-links">
+                        <a href="https://www.figma.com/design/94IBs9zq4KrFjNi58qdlMW/ParkITB" target="_blank" class="design-link">Open in Figma ↗</a>
+                        <a href="https://github.com/michelle07-09/ParkITB" target="_blank" class="design-link">GitHub ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="design-card reveal">
+                <div class="figma-embed-wrapper">
+                    <div class="figma-overlay-label">Figma</div>
+                    <iframe
+                        src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/ZXhhSrNqQyruKjLWzZyiwB/TUBES-IMK"
+                        allowfullscreen
+                        loading="lazy"
+                        title="TUBES IMK Figma Design">
+                    </iframe>
+                </div>
+                <div class="design-content">
+                    <div class="design-meta">
+                        <span class="design-tag">UI/UX · Human-Computer Interaction</span>
+                    </div>
+                    <h3 class="design-title">TUBES IMK</h3>
+                    <p class="design-description">
+                        Interface design project for the Human-Computer Interaction (IMK) course at ITB.
+                        Focused on usability principles, user research, and crafting intuitive interaction flows with high-fidelity mockups.
+                    </p>
+                    <div class="design-tools">
+                        <span class="design-tool-tag">Figma</span>
+                        <span class="design-tool-tag">UX Research</span>
+                        <span class="design-tool-tag">Wireframing</span>
+                        <span class="design-tool-tag">Usability</span>
+                    </div>
+                    <div class="design-links">
+                        <a href="https://www.figma.com/design/ZXhhSrNqQyruKjLWzZyiwB/TUBES-IMK" target="_blank" class="design-link">Open in Figma ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="design-card reveal">
+                <div class="figma-embed-wrapper">
+                    <div class="figma-overlay-label">Figma</div>
+                    <iframe
+                        src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/PHlApyVtPLzSNmsBwFYm3m/WEBPRO-CATERING"
+                        allowfullscreen
+                        loading="lazy"
+                        title="WEBPRO Catering Figma Design">
+                    </iframe>
+                </div>
+                <div class="design-content">
+                    <div class="design-meta">
+                        <span class="design-tag">Web App · Full-Stack Design</span>
+                    </div>
+                    <h3 class="design-title">WEBPRO Catering</h3>
+                    <p class="design-description">
+                        Web design and prototype for the full-stack catering management platform. Covers the complete ordering experience — menu browsing, cart, checkout, order tracking — designed to complement the React web application.
+                    </p>
+                    <div class="design-tools">
+                        <span class="design-tool-tag">Figma</span>
+                        <span class="design-tool-tag">Web UI</span>
+                        <span class="design-tool-tag">Responsive Design</span>
+                        <span class="design-tool-tag">Prototyping</span>
+                    </div>
+                    <div class="design-links">
+                        <a href="https://www.figma.com/design/PHlApyVtPLzSNmsBwFYm3m/WEBPRO-CATERING" target="_blank" class="design-link">Open in Figma ↗</a>
+                        <a href="https://github.com/michelle07-09/Catering_web" target="_blank" class="design-link">GitHub ↗</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="section-header reveal">
+            <p class="section-tag">My Journey</p>
+            <h2 class="section-title">Experience</h2>
+        </div>
+        <div class="experience-container">
+            <div class="experience-timeline">
+
+                <div class="experience-item reveal">
+                    <p class="experience-date">Jan 2026 – Present</p>
+                    <h3 class="experience-title">Professional Development Courses</h3>
+                    <p class="experience-company">Data Analyst · Kodree &nbsp;|&nbsp; Business Analyst · Coursera</p>
+                    <p class="experience-description">
+                        Pursuing professional certifications in Data Analytics and Business Analysis to sharpen analytical capabilities and strategic planning skills.
+                    </p>
+                </div>
+
+                <div class="experience-item reveal">
+                    <p class="experience-date">Aug 5 – Aug 29, 2025</p>
+                    <h3 class="experience-title">Community Service Program (KKN)</h3>
+                    <p class="experience-company">Institut Teknologi Bandung · Kuningan</p>
+                    <ul class="experience-bullets">
+                        <li>Month-long program focusing on social development in collaboration with local communities.</li>
+                        <li>Developed and implemented technology-driven solutions to address key social issues.</li>
+                        <li>Created comprehensive documentation and presented program outcomes.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item reveal">
+                    <p class="experience-date">Apr 2025 – Jun 2025</p>
+                    <h3 class="experience-title">Graphic Designer</h3>
+                    <p class="experience-company">Student Organization · Bandung</p>
+                    <ul class="experience-bullets">
+                        <li>Designed posters, banners, and social media graphics for organizational campaigns.</li>
+                        <li>Developed cohesive brand identity and managed projects from concept to delivery.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item reveal">
+                    <p class="experience-date">Apr 2025 – Jun 2025</p>
+                    <h3 class="experience-title">Relations Division – Appreciation Team</h3>
+                    <p class="experience-company">Wisokto (Graduation Operation) · ITB</p>
+                    <ul class="experience-bullets">
+                        <li>Coordinated appreciation and emotional support activities for graduation ceremonies.</li>
+                        <li>Facilitated meaningful connections within the student community during milestone events.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item reveal">
+                    <p class="experience-date">2024 – Present</p>
+                    <h3 class="experience-title">Project Manager &amp; Mobile Developer</h3>
+                    <p class="experience-company">ParkITB – Campus Parking Payment System · ITB (Academic Project)</p>
+                    <ul class="experience-bullets">
+                        <li>Led product discovery and concept validation for a QR/QRIS-based parking platform serving ITB campus.</li>
+                        <li>Designed and iterated on mobile UI/UX in Figma; coordinated a 5-person cross-functional team.</li>
+                        <li>Authored system requirements, MOE/MOP evaluation tables, and simulation scenarios.</li>
+                        <li>Integrated Supabase backend and Midtrans payment gateway; oversaw end-to-end delivery.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item reveal">
+                    <p class="experience-date">2024</p>
+                    <h3 class="experience-title">Full-Stack Developer</h3>
+                    <p class="experience-company">Lumière – Luxury Furniture E-Commerce (Personal Project)</p>
+                    <ul class="experience-bullets">
+                        <li>Built full-stack web (React 18 + Vite) and mobile (React Native + Expo) app with shared Supabase backend.</li>
+                        <li>Implemented user authentication, product catalog, and checkout flows; deployed to Vercel.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item reveal">
+                    <p class="experience-date">2024</p>
+                    <h3 class="experience-title">AI Product Developer</h3>
+                    <p class="experience-company">Scam Chat Detector – Indonesian Cybersecurity Tool (Personal Project)</p>
+                    <ul class="experience-bullets">
+                        <li>Built an AI-powered scam detection tool using FastAPI + React/Vite.</li>
+                        <li>Integrated Anthropic Claude API with domain-specific Indonesian cybersecurity prompts.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item reveal">
+                    <p class="experience-date">2023 – 2024</p>
+                    <h3 class="experience-title">Event Organizer – Esports &amp; Sports Division</h3>
+                    <p class="experience-company">Student Organization · Institut Teknologi Bandung</p>
+                    <ul class="experience-bullets">
+                        <li>Planned and executed campus-wide Mobile Legends and sports tournaments with 100+ participants.</li>
+                        <li>Managed cross-team coordination, timeline, logistics, and post-event reporting.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item reveal">
+                    <p class="experience-date">Jul 2023 – Present</p>
+                    <h3 class="experience-title">B.Sc. System and Technology Informatics</h3>
+                    <p class="experience-company">Institut Teknologi Bandung</p>
+                    <p class="experience-description">
+                        GPA 3.16/4.00. Coursework: Systems Engineering (RSTI), Enterprise Architecture, Object-Oriented Programming, Data Analysis, Information Law &amp; Governance, Integrated Systems Technology.
+                    </p>
+                </div>
+
+                <div class="experience-item reveal">
+                    <p class="experience-date">Jun 2020 – Apr 2022</p>
+                    <h3 class="experience-title">High School – Natural Science</h3>
+                    <p class="experience-company">SMAK Penabur Harapan Indah</p>
+                    <p class="experience-description">
+                        Graduated as top-ten student. Active in choir and student collaboration projects. Developed strong foundation in analytical thinking and problem-solving.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header reveal">
+            <p class="section-tag">Get In Touch</p>
+            <h2 class="section-title">Let's Connect</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info reveal">
+                <h3>Ready to Collaborate?</h3>
+                <p>
+                    Always open to discussing new projects, creative ideas, or opportunities to contribute
+                    to meaningful initiatives. Let's create something amazing together.
+                </p>
+
+                <a href="mailto:michellehamdani07@gmail.com" class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p>michellehamdani07@gmail.com</p>
+                    </div>
+                </a>
+
+                <a href="tel:+6281212223999" class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <p>+62 812 1222 3999</p>
+                    </div>
+                </a>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h4>Location</h4>
+                        <p>Bandung, Indonesia</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://github.com/michelle07-09" target="_blank" class="social-link">💾 GitHub</a>
+                    <a href="https://linkedin.com/in/michellehamdani" target="_blank" class="social-link">💼 LinkedIn</a>
+                    <a href="https://medium.com/@michellehamdani" target="_blank" class="social-link">📝 Medium</a>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="achievements-card">
+                    <h3>Certifications &amp; Achievements</h3>
+                    <ul>
+                        <li>IELTS 6.0</li>
+                        <li>Bebras Computational Thinking</li>
+                        <li>Student Collaboration in Multiple Subjects – 1st Place</li>
+                        <li>Top-Ten High School Graduate · SMAK Penabur Harapan Indah</li>
+                    </ul>
+
+                    <h4>Core Competencies</h4>
+                    <div class="skills-tags-container">
+                        <span class="skill-tag">Creativity</span>
+                        <span class="skill-tag">Organization</span>
+                        <span class="skill-tag">Multitasking</span>
+                        <span class="skill-tag">Decision Making</span>
+                        <span class="skill-tag">Emotional Intelligence</span>
+                        <span class="skill-tag">Analytical Skills</span>
+                    </div>
+
+                    <h4>Languages</h4>
+                    <div class="skills-tags-container">
+                        <span class="skill-tag">Indonesian (Native)</span>
+                        <span class="skill-tag">English (IELTS 6.0)</span>
+                    </div>
+
+                    <h4>Technical Tools</h4>
+                    <div class="skills-tags-container">
+                        <span class="skill-tag">React / React Native</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">Supabase</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Cisco Packet Tracer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Michelle Hamdani · <a href="https://github.com/michelle07-09" target="_blank" style="color: var(--accent-primary); text-decoration: none;">github.com/michelle07-09</a> · Crafted with care and creativity.</p>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
